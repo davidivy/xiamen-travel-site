@@ -3,102 +3,89 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="廈門旅遊提案：鼓浪嶼、沙坡尾、中山路、環島路與閩南飲食文化的三日慢旅。"
-    />
-    <title>廈門慢旅提案 | 海風、世界遺產與閩南風味</title>
+    <meta name="description" content="廈門漫遊文字雲：輸入旅遊印象，將資料寫入 Firebase Firestore 並即時生成文字雲。" />
+    <title>廈門漫遊文字雲 | Firebase 即時共創</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="回到頁首">廈門慢旅</a>
+      <a class="brand" href="#top" aria-label="回到頁首">廈門文字雲</a>
       <nav aria-label="主要導覽">
-        <a href="#route">三日路線</a>
-        <a href="#food">風味餐桌</a>
-        <a href="#places">必訪場景</a>
-        <a href="#tips">行前提醒</a>
+        <a href="#cloud">文字雲</a>
+        <a href="#submit">輸入文字</a>
+        <a href="#themes">靈感主題</a>
+        <a href="#about">教學應用</a>
       </nav>
     </header>
 
     <main id="top">
-      <section class="hero" aria-label="廈門旅遊主視覺">
+      <section class="hero" aria-label="廈門漫遊文字雲主視覺">
         <div class="hero-overlay">
-          <p class="eyebrow">Xiamen Coastal Culture</p>
-          <h1>廈門慢旅提案</h1>
+          <p class="eyebrow">Xiamen Memory Cloud</p>
+          <h1>廈門漫遊文字雲</h1>
           <p class="hero-copy">
-            從鼓浪嶼的世界遺產街巷，到沙坡尾的港邊生活，再用一碗沙茶麵和一杯海風，把閩南城市的節奏帶回旅程。
+            讓每位旅人輸入對廈門的印象，資料即時寫入 Firebase Firestore，並在同一頁累積成一張共創文字雲。
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="#route">查看三日路線</a>
-            <a class="button secondary" href="#food">探索閩南風味</a>
+            <a class="button primary" href="#submit">輸入我的印象</a>
+            <a class="button secondary" href="#cloud">查看文字雲</a>
           </div>
         </div>
       </section>
 
-      <section class="intro band">
+      <section class="intro band" id="about">
         <div>
-          <p class="section-kicker">適合對象</p>
-          <h2>給第一次造訪廈門，也想看見城市性格的旅人</h2>
+          <p class="section-kicker">Collaborative Travel Notes</p>
+          <h2>把廈門旅遊印象，變成可觀察的文字資料</h2>
         </div>
         <p>
-          這份行程避開單點打卡式安排，把文化街區、海岸景觀、飲食體驗與城市散步串成節奏舒服的三日遊。若用於課程，也可延伸成餐旅體驗設計、目的地行銷或微型創業觀察案例。
+          這個頁面適合用於旅遊課程、餐旅體驗設計、目的地行銷與世界飲食文化討論。學生或參與者可以重複輸入關鍵詞，例如鼓浪嶼、沙茶麵、海風、沙坡尾，系統會把文字儲存到 Firebase，並依出現次數調整文字大小。
         </p>
       </section>
 
-      <section id="route" class="route-section">
+      <section id="cloud" class="cloud-section">
         <div class="section-heading">
-          <p class="section-kicker">3-Day Plan</p>
-          <h2>三日慢旅行程</h2>
+          <p class="section-kicker">Live Word Cloud</p>
+          <h2>即時文字雲</h2>
+          <p class="section-note" id="statusText">正在準備連線 Firebase...</p>
         </div>
-        <div class="timeline">
-          <article class="day-card">
-            <span>Day 1</span>
-            <h3>老城初見</h3>
-            <p>中山路步行街、八市市場、沙坡尾藝術西區。先用街區與小吃建立對廈門生活感的第一印象。</p>
-          </article>
-          <article class="day-card">
-            <span>Day 2</span>
-            <h3>鼓浪嶼一日</h3>
-            <p>搭船登島，安排歷史建築、菽莊花園、日光岩周邊散步。保留午后時間給咖啡館與巷弄觀察。</p>
-          </article>
-          <article class="day-card">
-            <span>Day 3</span>
-            <h3>海岸與學院</h3>
-            <p>環島路、曾厝垵、南普陀寺與廈門大學周邊。以海岸慢行收尾，適合拍攝旅遊短影音素材。</p>
-          </article>
+        <div class="cloud-shell">
+          <div class="word-cloud" id="wordCloud" aria-live="polite"></div>
+          <aside class="stats-panel" aria-label="文字雲統計">
+            <p>累積輸入</p>
+            <strong id="totalCount">0</strong>
+            <span>筆廈門印象</span>
+          </aside>
         </div>
       </section>
 
-      <section id="food" class="food-section band">
+      <section id="submit" class="submit-section band">
         <div class="section-heading">
-          <p class="section-kicker">Minnan Table</p>
-          <h2>把閩南風味排進行程</h2>
+          <p class="section-kicker">Add Your Words</p>
+          <h2>輸入你想到的廈門</h2>
         </div>
-        <div class="food-grid">
-          <article>
-            <h3>沙茶麵</h3>
-            <p>湯底濃郁、配料自由，是理解廈門日常飲食很好的入口。</p>
-          </article>
-          <article>
-            <h3>土筍凍</h3>
-            <p>口感特殊，適合當作世界飲食文化課程中的地方食材討論案例。</p>
-          </article>
-          <article>
-            <h3>海蠣煎</h3>
-            <p>以海味、蛋香與粉漿呈現港口城市的庶民餐桌。</p>
-          </article>
-          <article>
-            <h3>花生湯</h3>
-            <p>甜湯柔和，適合安排在老街散步後，作為午後休息點。</p>
-          </article>
+        <form class="word-form" id="wordForm">
+          <label for="wordInput">輸入一個詞或一句短語</label>
+          <div class="input-row">
+            <input id="wordInput" name="word" maxlength="24" autocomplete="off" placeholder="例如：鼓浪嶼、沙茶麵、海風" required />
+            <button class="button primary" type="submit">加入文字雲</button>
+          </div>
+          <p class="form-help">可重複輸入；相同文字出現越多次，文字雲中的字會越大。</p>
+        </form>
+        <div class="quick-tags" aria-label="快速加入">
+          <button type="button" data-word="鼓浪嶼">鼓浪嶼</button>
+          <button type="button" data-word="沙茶麵">沙茶麵</button>
+          <button type="button" data-word="沙坡尾">沙坡尾</button>
+          <button type="button" data-word="海風">海風</button>
+          <button type="button" data-word="中山路">中山路</button>
+          <button type="button" data-word="環島路">環島路</button>
         </div>
       </section>
 
-      <section id="places" class="places-section">
+      <section id="themes" class="places-section">
         <div class="section-heading">
-          <p class="section-kicker">Highlights</p>
-          <h2>四個必訪場景</h2>
+          <p class="section-kicker">Prompt Ideas</p>
+          <h2>可引導輸入的四種主題</h2>
         </div>
         <div class="place-grid">
           <article class="place-card">
@@ -107,8 +94,8 @@
               alt="中國沿海城市的傳統建築與街景"
             />
             <div>
-              <h3>鼓浪嶼</h3>
-              <p>世界遺產街區，適合看多元建築、音樂文化與島嶼觀光管理。</p>
+              <h3>城市地景</h3>
+              <p>鼓浪嶼、環島路、沙坡尾、中山路、八市、南普陀。</p>
             </div>
           </article>
           <article class="place-card">
@@ -117,8 +104,8 @@
               alt="港邊街區與城市水岸"
             />
             <div>
-              <h3>沙坡尾</h3>
-              <p>由避風塢轉型的生活街區，適合觀察文創、餐飲與青年消費。</p>
+              <h3>飲食記憶</h3>
+              <p>沙茶麵、海蠣煎、花生湯、土筍凍、閩南茶點。</p>
             </div>
           </article>
           <article class="place-card">
@@ -127,8 +114,8 @@
               alt="海岸線、沙灘與藍色海面"
             />
             <div>
-              <h3>環島路</h3>
-              <p>騎行與散步友善的海岸線，適合安排日落與旅遊影像拍攝。</p>
+              <h3>感官印象</h3>
+              <p>海風、紅磚、老街、陽光、港口、慢步調。</p>
             </div>
           </article>
           <article class="place-card">
@@ -137,29 +124,18 @@
               alt="夜間街市與燈光"
             />
             <div>
-              <h3>中山路與八市</h3>
-              <p>老城商業與市場飲食交會處，適合從早餐一路走到夜間小吃。</p>
+              <h3>餐旅觀察</h3>
+              <p>旅館選址、文創商圈、街區再生、地方品牌、體驗設計。</p>
             </div>
           </article>
-        </div>
-      </section>
-
-      <section id="tips" class="tips-section band">
-        <div class="section-heading">
-          <p class="section-kicker">Before You Go</p>
-          <h2>行前提醒</h2>
-        </div>
-        <div class="tips">
-          <p><strong>鼓浪嶼船票：</strong>旅遊旺季建議提前查詢船班與票務規則，並預留排隊時間。</p>
-          <p><strong>行程節奏：</strong>廈門適合慢走，三天兩夜不要排太滿，餐飲與咖啡館可作為休息節點。</p>
-          <p><strong>課程延伸：</strong>可用「世界遺產觀光」、「港邊街區再生」、「地方小吃商品化」作為課堂討論主題。</p>
         </div>
       </section>
     </main>
 
     <footer>
-      <p>資料參考：UNESCO World Heritage Centre、福建省人民政府文化旅遊資訊。</p>
-      <p>© 2026 廈門慢旅提案</p>
+      <p>資料庫：Firebase Firestore collection `xiamen_wordcloud_words`。</p>
+      <p>© 2026 廈門漫遊文字雲</p>
     </footer>
+    <script type="module" src="app.js"></script>
   </body>
 </html>
