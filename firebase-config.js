@@ -1,8 +1,9 @@
 export const firebaseConfig = {
-  apiKey: "PASTE_YOUR_FIREBASE_WEB_API_KEY",
-  authDomain: "PASTE_YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_YOUR_PROJECT_ID",
-  storageBucket: "PASTE_YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID",
-  appId: "PASTE_YOUR_FIREBASE_WEB_APP_ID"
+  apiKey: "AIzaSyDBtIRC5g0ixUYjzjN1GoLitKqdcLNnHQs",
+  authDomain: "new-5bd2a.firebaseapp.com",
+  projectId: "new-5bd2a",
+  storageBucket: "new-5bd2a.firebasestorage.app",
+  messagingSenderId: "661209953170",
+  appId: "1:661209953170:web:7846363efa9b6f7cba074b",
+  measurementId: "G-W7950V4BRV"
 };
